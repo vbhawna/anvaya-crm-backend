@@ -9,6 +9,11 @@ const {
   deleteLead,
 } = require('../controllers/lead.controller');
 
+const { 
+  createComment,
+  getCommentsByLeadId,
+} = require('../controllers/comment.controller')
+
 // POST /leads
 leadRouter.post('/', createLead);
 
@@ -23,5 +28,11 @@ leadRouter.put('/:id', updateLead);
 
 // DELETE /leads/:id
 leadRouter.delete('/:id', deleteLead);
+
+// POST /leads/:id/comments
+leadRouter.post('/:id/comments', createComment);
+
+// GET /leads/:id/comments
+leadRouter.get('/:id/comments', getCommentsByLeadId);
 
 module.exports = leadRouter;
